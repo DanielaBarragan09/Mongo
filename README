@@ -1,0 +1,93 @@
+# 🌱 Sistema de Monitoreo de Sensores IoT – Granja Inteligente  
+Este proyecto implementa una base de datos NoSQL en **MongoDB** para gestionar la información recopilada por sensores IoT en una granja inteligente.  
+Permite almacenar, consultar y analizar datos ambientales como temperatura, humedad, CO₂ y otros indicadores clave para la gestión agrícola.
+
+---
+
+## Objetivo del Proyecto
+Desarrollar una solución que permita:
+- Registrar lecturas de sensores IoT.
+- Consultar datos históricos.
+- Filtrar información por estado, fecha u otros criterios.
+- Realizar operaciones esenciales CRUD sobre MongoDB.
+- Preparar evidencia (consultas + pantallazos) para un entregable académico.
+
+---
+
+## Estructura del Proyecto
+
+granja-inteligente/
+│
+├── consultas_mongo.js # Consultas usadas en clase / proyecto
+├── lecturas.csv # Archivo con 200 registros de prueba
+├── README.md # Documentación del proyecto
+└── /imagenes # (Opcional) Pantallazos usados en el informe
+
+---
+
+## Tecnologías Utilizadas
+
+- **MongoDB Atlas / MongoDB Compass**
+- **JavaScript (Mongo Shell / VS Code MongoDB)**
+- **CSV como fuente de datos de prueba**
+- **IoT (conceptual)**
+
+---
+
+Consultas Implementadas
+Las siguientes consultas se encuentran en consultas_mongo.js.
+
+1. Agregar un documento
+
+db.lecturas.insertOne({
+    sensor_id: "SEN-001",
+    valor: 23.4,
+    unidad: "°C",
+    estado: "Normal",
+    timestamp: ISODate("2025-11-18T10:00:00Z")
+});
+2. Agregar varios documentos
+
+db.lecturas.insertMany([
+    {
+        sensor_id: "SEN-002",
+        valor: 55,
+        unidad: "%H",
+        estado: "Revisar",
+        timestamp: ISODate("2025-11-18T10:05:00Z")
+    },
+    {
+        sensor_id: "SEN-003",
+        valor: 18.2,
+        unidad: "°C",
+        estado: "Normal",
+        timestamp: ISODate("2025-11-18T10:10:00Z")
+    },
+    {
+        sensor_id: "SEN-004",
+        valor: 900,
+        unidad: "ppm",
+        estado: "Revisar",
+        timestamp: ISODate("2025-11-18T10:15:00Z")
+    }
+]);
+3. Mostrar documentos con estado Revisar
+
+db.lecturas.find({ estado: "Revisar" });
+4. Mostrar documentos con estado Normal
+
+db.lecturas.find({ estado: "Normal" });
+5. Modificar la temperatura de un sensor
+
+db.lecturas.updateOne(
+    { sensor_id: "SEN-001" },
+    { $set: { valor: 25.1 } }
+);
+6. Consultar por fecha específica
+
+db.lecturas.find({
+    timestamp: {
+        $gte: ISODate("2025-11-18T00:00:00Z"),
+        $lte: ISODate("2025-11-18T23:59:59Z")
+    }
+});
